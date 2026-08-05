@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in stamp isn't working as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command(s) that reproduce it
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - keygen
+        - sign
+        - verify
+        - CLI
+        - web verifier
+        - GitHub Action
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: stamp version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest something new for stamp
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope-check
+    attributes:
+      label: Scope check
+      options:
+        - label: I've checked plan.md's non-goals — this isn't a hosted key service, RFC 3161 timestamping, a Word/Google Docs plugin, or AI-content detection
+          required: true

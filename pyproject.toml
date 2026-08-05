@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "provenance-stamp"
+version = "0.1.0"
+description = "Sign a document with a verifiable drafted-by-AI, reviewed-by-human credential — disclosure, not detection."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Ketrium Labs" }]
+keywords = ["c2pa", "provenance", "ai-disclosure", "eu-ai-act", "content-credentials"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Legal Industry",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "typer>=0.13",
+  "cryptography>=43.0",
+  "c2pa-python>=0.37",
+  "jsonschema[format]>=4.23",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.115",
+  "mypy>=1.13",
+  "ruff>=0.7",
+  "types-jsonschema>=4.23",
+]
+
+[project.scripts]
+stamp = "stamp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stamp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+# B008: typer's documented pattern is typer.Option(...)/typer.Argument(...) as
+# the parameter default itself — that's how it reads flag names/help text.
+per-file-ignores = { "src/stamp/cli.py" = ["B008"] }
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "src"
+packages = ["stamp"]
+
+[[tool.mypy.overrides]]
+module = ["c2pa.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["stamp"]

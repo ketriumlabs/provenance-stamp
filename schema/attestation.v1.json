@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ketriumlabs.dev/schema/attestation.v1.json",
+  "title": "Ketrium AI Provenance Attestation v1",
+  "description": "Assertion label 'ai.ketriumlabs.attestation'. Additive-only within v1 — breaking changes require a new label suffix (v2), not an edit to this file. See docs/adr-001-pdf-embedding.md for how this is carried (a signed JWS sidecar, not a native C2PA/COSE manifest, in v0.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ai_tools", "human_reviewer", "review_date", "review_scope", "statement"],
+  "properties": {
+    "ai_tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "model": { "type": "string", "maxLength": 200 },
+          "role": {
+            "type": "string",
+            "enum": ["drafted", "edited", "translated", "summarized", "generated-image", "other"]
+          }
+        }
+      }
+    },
+    "human_reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "title": { "type": "string", "maxLength": 200 },
+        "org": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_scope": {
+      "type": "string",
+      "enum": ["full", "partial", "facts-only", "none-disclosed"]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  }
+}

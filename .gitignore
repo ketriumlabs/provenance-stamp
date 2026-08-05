@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# keys — never commit these, even test ones outside tests/fixtures
+*.key
+*.pem
+!tests/fixtures/**/*.key
+!tests/fixtures/**/*.pem
+
+.env
+.env.*
+
+# web workspace
+web/node_modules/
+web/dist/
+
+.DS_Store
+Thumbs.db

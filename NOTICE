@@ -1,0 +1,12 @@
+provenance-stamp
+Copyright 2026 Ketrium Labs
+
+This product includes software developed as part of the
+Content Authenticity Initiative (C2PA) project
+(https://contentauthenticity.org), specifically the c2pa-python bindings
+to c2pa-rs, licensed under the MIT license OR Apache License 2.0.
+
+This product's own signed sidecars (schema/attestation.v1.json, wrapped in
+a compact JWS per RFC 7515) are C2PA-*shaped* but not C2PA-*wire-format*
+compatible in v0.1 — see docs/adr-001-pdf-embedding.md for why, and
+docs/trust-model.md for what this does and does not prove.

@@ -1,0 +1,1 @@
+This is the golden fixture document, used to guard against silent crypto-stack behavior changes.
